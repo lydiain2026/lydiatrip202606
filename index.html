@@ -1,0 +1,512 @@
+{\rtf1\ansi\ansicpg950\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-TW">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">\
+    \
+    <!-- ========================================== -->\
+    <!-- \uc0\u36889 \u35041 \u21152 \u20837 \u20102 \u35731 \u32178 \u38913 \u35722 \u25104 \u25163 \u27231  APP \u30340 \u23560 \u23660 \u25511 \u21046 \u30908  -->\
+    <!-- ========================================== -->\
+    <!-- 1. \uc0\u21855 \u29992 \u20840 \u34722 \u24149  Web App \u27169 \u24335 \u65288 \u38577 \u34255  Safari/Chrome \u32178 \u22336 \u21015 \u65289  -->\
+    <meta name="apple-mobile-web-app-capable" content="yes">\
+    <!-- 2. \uc0\u35373 \u23450 \u25163 \u27231 \u19978 \u26041 \u29376 \u24907 \u21015 \u28858 \u21322 \u36879 \u26126 \u65288 \u35731  App \u38914 \u37096 \u35222 \u35258 \u19968 \u39636 \u21270 \u65289  -->\
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\
+    <!-- 3. \uc0\u35373 \u23450 \u20986 \u29694 \u22312 \u25163 \u27231 \u26700 \u38754 \u19978 \u30340  App \u21517 \u31281  -->\
+    <meta name="apple-mobile-web-app-title" content="\uc0\u38364 \u35199 \u28459 \u36938 ">\
+    <!-- 4. \uc0\u25351 \u23450 \u20320 \u30340 \u23560 \u23660 \u39640 \u36074 \u24863 \u26700 \u38754  Icon \u22294 \u27161 \u27284 \u26696  -->\
+    <link rel="apple-touch-icon" href="icon.png">\
+    <!-- ========================================== -->\
+\
+    <title>\uc0\u38364 \u35199 \u21021 \u22799 \u28459 \u36938  2026</title>\
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght=300;400;500;700&display=swap" rel="stylesheet">\
+    <script src="https://unpkg.com/lucide@latest"></script>\
+    <style>\
+        :root \{\
+            --bg-color: #FBFBFA;\
+            --card-bg: #FFFFFF;\
+            --text-main: #2A2A2A;\
+            --text-sub: #757575;\
+            --accent-green: #4A5D4E;\
+            --accent-orange: #BD6B42;\
+            --accent-blue: #4B6E85;\
+            --border-color: #ECEBE8;\
+            --shadow-sm: 0 2px 8px rgba(42, 42, 42, 0.03);\
+        \}\
+        * \{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; -webkit-tap-highlight-color: transparent; \}\
+        body \{ background-color: #FBFBFA; display: flex; justify-content: center; min-height: 100vh; \}\
+        .app-container \{ width: 100%; max-width: 450px; background: var(--bg-color); min-height: 100vh; position: relative; display: flex; flex-direction: column; padding-bottom: 85px; \}\
+        header \{ background: var(--card-bg); padding: 20px 18px 16px 18px; border-bottom: 1px solid var(--border-color); \}\
+        .header-title-row \{ display: flex; justify-content: space-between; align-items: center; \}\
+        .header-title \{ font-size: 20px; font-weight: 500; \}\
+        .header-subtitle \{ font-size: 12px; color: var(--text-sub); margin-top: 4px; \}\
+        .page-content \{ display: none; padding: 16px; \}\
+        .page-content.active \{ display: block; \}\
+        .date-tabs-container \{ position: sticky; top: 0; background: var(--bg-color); z-index: 150; padding: 12px 16px; margin: 0 -16px 12px -16px; border-bottom: 1px solid var(--border-color); \}\
+        .date-tabs \{ display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; \}\
+        .date-tabs::-webkit-scrollbar \{ display: none; \}\
+        .date-tab-btn \{ background: var(--card-bg); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 20px; font-size: 13px; color: var(--text-sub); cursor: pointer; white-space: nowrap; \}\
+        .date-tab-btn.active \{ background: var(--text-main); color: #FFFFFF; border-color: var(--text-main); \}\
+        .weather-banner \{ background: rgba(74, 93, 78, 0.05); border-left: 3px solid var(--accent-green); border-radius: 6px; padding: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 13px; \}\
+        .card \{ background: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); \}\
+        .card-header \{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; \}\
+        .card-header \{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; \}\
+        .time-badge \{ font-size: 12px; font-weight: 700; background: #F0EFFB; padding: 3px 8px; border-radius: 4px; \}\
+        .type-tag \{ font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; \}\
+        .type-spot \{ background: rgba(74, 93, 78, 0.08); color: var(--accent-green); \}\
+        .type-food \{ background: rgba(189, 107, 66, 0.08); color: var(--accent-orange); \}\
+        .type-trans \{ background: #F2F2F2; color: var(--text-main); \}\
+        .type-hotel \{ background: rgba(75, 110, 133, 0.08); color: var(--accent-blue); \}\
+        .card-title \{ font-size: 16px; font-weight: 500; margin-bottom: 6px; \}\
+        .card-desc \{ font-size: 13px; color: var(--text-sub); line-height: 1.55; margin-bottom: 12px; \}\
+        .badge-group \{ display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; \}\
+        .info-badge \{ font-size: 12px; padding: 6px 10px; border-radius: 6px; line-height: 1.4; \}\
+        .badge-must-eat \{ background: #FFF9F6; color: var(--accent-orange); border-left: 3px solid var(--accent-orange); \}\
+        .badge-must-buy \{ background: #F6F8F6; color: var(--accent-green); border-left: 3px solid var(--accent-green); \}\
+        .badge-code \{ background: #F4F7F9; color: var(--accent-blue); border-left: 3px solid var(--accent-blue); \}\
+        .nav-btn \{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; background: #FAF9F6; border: 1px solid #E4E3DF; padding: 10px; border-radius: 8px; font-size: 13px; color: var(--text-main); text-decoration: none; font-weight: 500; margin-top: 4px; \}\
+        .section-title \{ font-size: 15px; font-weight: 700; margin: 22px 0 10px 0; display: flex; align-items: center; gap: 6px; \}\
+        .info-grid \{ display: grid; grid-template-columns: 85px 1fr; gap: 8px; font-size: 13px; padding: 10px 0; border-bottom: 1px solid rgba(230,230,225,0.7); \}\
+        .ledger-box \{ background: var(--card-bg); border-radius: 14px; border: 1px solid var(--border-color); padding: 16px; \}\
+        .ledger-summary \{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #F7F7F5; padding: 12px; border-radius: 10px; margin-bottom: 16px; text-align: center; \}\
+        .summary-val \{ font-size: 16px; font-weight: 700; \}\
+        .summary-val.orange \{ color: var(--accent-orange); \}\
+        .ledger-form \{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--border-color); \}\
+        .input-row \{ display: flex; gap: 8px; \}\
+        .ledger-input \{ flex: 1; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; background: #FAFAFA; outline: none; \}\
+        .ledger-select \{ width: 85px; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; background: #FAFAFA; \}\
+        .add-expense-btn \{ background: var(--text-main); color: #FFFFFF; border: none; padding: 10px; border-radius: 8px; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; \}\
+        .expense-list \{ max-height: 300px; overflow-y: auto; \}\
+        .expense-item \{ display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F5F5F3; font-size: 13px; \}\
+        .del-btn \{ color: #E55353; border: none; background: none; cursor: pointer; font-size: 14px; padding: 0 4px; \}\
+        .bottom-nav \{ position: fixed; bottom: 0; width: 100%; max-width: 450px; background: var(--card-bg); border-top: 1px solid var(--border-color); display: flex; justify-content: space-around; padding: 12px 0; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 200; \}\
+        .nav-item \{ display: flex; flex-direction: column; align-items: center; background: none; border: none; font-size: 11px; color: var(--text-sub); cursor: pointer; gap: 4px; width: 33.3%; \}\
+        .nav-item.active \{ color: var(--text-main); font-weight: 700; \}\
+    </style>\
+</head>\
+<body>\
+<div class="app-container">\
+    <header>\
+        <div class="header-title-row">\
+            <span class="header-title">\uc0\u38364 \u35199 \u21021 \u22799 \u28459 \u36938  \u55356 \u57144 </span>\
+            <i data-lucide="compass"></i>\
+        </div>\
+        <div class="header-subtitle">2026/06/05 \'97 06/10 \'b7 \uc0\u28145 \u24230 \u32654 \u23416 \u23450 \u35069 \u29256 </div>\
+    </header>\
+\
+    <!-- \uc0\u38913 \u38754  1: \u27599 \u26085 \u34892 \u31243  -->\
+    <div id="page-itinerary" class="page-content active">\
+        <div class="date-tabs-container">\
+            <div class="date-tabs">\
+                <button class="date-tab-btn active" onclick="switchDay(1, event)">6/5 (\uc0\u20116 ) \u22235 \u22825 \u29579 \u23546 /\u26757 \u30000 </button>\
+                <button class="date-tab-btn" onclick="switchDay(2, event)">6/6 (\uc0\u20845 ) \u31637 \u38754 /\u32769 \u23429 </button>\
+                <button class="date-tab-btn" onclick="switchDay(3, event)">6/7 (\uc0\u26085 ) \u20140 \u37117 \u29305 \u36655 </button>\
+                <button class="date-tab-btn" onclick="switchDay(4, event)">6/8 (\uc0\u19968 ) \u22856 \u33391 \u20116 \u22823 \u26223 \u40670 </button>\
+                <button class="date-tab-btn" onclick="switchDay(5, event)">6/9 (\uc0\u20108 ) \u21335 \u21312 /\u32654 \u23416 /\u22812 \u32321 \u33775 </button>\
+                <button class="date-tab-btn" onclick="switchDay(6, event)">6/10 (\uc0\u19977 ) \u36820 \u33322 </button>\
+            </div>\
+        </div>\
+\
+        <!-- DAY 1: \uc0\u22235 \u22825 \u29579 \u23546  \u10132  \u20013 \u20043 \u23798  \u10132  \u26757 \u30000  \u10132  \u36820 \u22238 \u39151 \u24215  -->\
+        <div id="day-1-section" class="day-section">\
+            <div class="weather-banner"><div class="weather-info"><i data-lucide="sun"></i> <span>\uc0\u22823 \u38442 \u24066  \'b7 24\'b0C ~ 28\'b0C \u26228 \u26178 \u22810 \u38642 </span></div></div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">11:30 - 13:00</span><span class="type-tag type-trans">\uc0\u20132 \u36890 \u25509 \u39361 </span></div>\
+                <div class="card-title">\uc0\u21335 \u28023 \u38651 \u37941  \u29305 \u24613  Rapi:t \u10132  \u39151 \u24215 </div>\
+                <div class="card-desc">\uc0\u30452 \u36948 \u38627 \u27874 \u31449 \u65292 \u36681 \u24481 \u22530 \u31563 \u32218 \u33267 \u12300 \u26412 \u30010 \u31449 \u12301 \u65292 \u30452 \u32080 \u22823 \u38442 \u26481 \u24613 \u21331 \u36234 \u39151 \u24215 \u36774 \u29702  Check-in \u20006 \u23492 \u25918 \u34892 \u26446 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Osaka+Tokyu+Excel+Hotel" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u22823 \u38442 \u26481 \u24613 \u21331 \u36234 \u39151 \u24215 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">13:30 - 15:00</span><span class="type-tag type-spot">\uc0\u39131 \u40165 \u32654 \u23416 </span></div>\
+                <div class="card-title">\uc0\u22235 \u22825 \u29579 \u23546  (\u26085 \u26412 \u26368 \u21476 \u32769 \u23448 \u23546 ) \u55356 \u57327 </div>\
+                <div class="card-desc">\uc0\u35242 \u33256 \u29694 \u22580 \u27427 \u36062 \u12300 \u22235 \u22825 \u29579 \u23546 \u24335 \u20285 \u34253 \u37197 \u32622 \u12301 \u33287 \u20116 \u37325 \u22612 \u20432 \u33853 \u30340 \u24037 \u34269 \u32218 \u26781 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u40860 \u39173 \u65288 \u20096 \u12398 \u39173 \u65292 \u26997 \u20855 \u27511 \u21490 \u24863 \u30340 \u20659 \u32113 \u21644 \u33747 \u23376 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Shitennoji" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u22235 \u22825 \u29579 \u23546 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">15:30 - 17:00</span><span class="type-tag type-food">\uc0\u27827 \u30036 \u21320 \u24460 </span></div>\
+                <div class="card-title">\uc0\u20013 \u20043 \u23798 \u20844 \u22290  \u65286  \u26262 \u40643 \u27827 \u30036 \u21320 \u33590 </div>\
+                <div class="card-desc">\uc0\u22352 \u22312 \u27827 \u30036 \u21654 \u21857 \u24307 \u25142 \u22806 \u24109 \u20139 \u21463 \u24494 \u39080 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u39184 \u24307 </b>\u65306 Motto Cafe \u25110  GARB weeks\u65288 \u21697 \u22160 \u27827 \u30036 \u20919 \u33795 \u21654 \u21857 \u33287 \u25307 \u29260 \u25114 \u39080 \u34507 \u31957 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Nakanoshima+Park" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u20013 \u20043 \u23798 \u20844 \u22290 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">17:30 - 21:00</span><span class="type-tag type-spot">\uc0\u31354 \u38291 \u32654 \u23416 </span></div>\
+                <div class="card-title">\uc0\u26757 \u30000  LUCUA 1100 \u10132  \u34253 \u22825 \u22823 \u24264 \u22812 \u26223 </div>\
+                <div class="card-desc">\uc0\u38598 \u20013 \u28779 \u21147 \u36891  LUCUA 1100 \u30340 \u39321 \u27675 \u33287 \u26997 \u31777 \u36984 \u21697 \u21697 \u29260 \u65292 \u27762 \u21462 \u38515 \u21015 \u38728 \u24863 \u12290 \u38568 \u24460 \u19978 \u34253 \u22825 \u22823 \u24264 \u30475 \u33853 \u26085 \u22812 \u26223 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u39184 \u24307 </b>\u65306 \u29275 \u33292 \u28845 \u29138  \u21033 \u20037 \u65288 LUCUA\u24215 \u65292 \u26997 \u33268 \u21402 \u20999 \u29275 \u33292 \u65289 </div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 @cosme store \u29544 \u23478 \u24425 \u22941 \u12289 LUCUA B2F \u38480 \u37327 \u40670 \u24515 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=LUCUA+1100+Osaka" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  LUCUA 1100</a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">21:30~</span><span class="type-tag type-hotel">\uc0\u36820 \u22238 \u39151 \u24215 </span></div>\
+                <div class="card-title">\uc0\u32080 \u26463  Day 1 \u10132  \u36820 \u22238 \u26412 \u30010 \u39151 \u24215  \u55357 \u57036 </div>\
+                <div class="card-desc">\uc0\u24478 \u26757 \u30000 \u31449 \u25645 \u20056 \u24481 \u22530 \u31563 \u32218 \u65288 \u24448 \u22825 \u29579 \u23546 /\u20013 \u30334 \u33292 \u40165 \u26041 \u21521 \u65289 \u20677 \u38656 2\u31449 \u65288 \u32004 4\u20998 \u37912 \u65289 \u30452 \u36948 \u12300 \u26412 \u30010 \u31449 \u12301 \u65292 \u20986 \u31449 \u30452 \u32080 \u39151 \u24215 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Osaka+Tokyu+Excel+Hotel" target="_blank" class="nav-btn"><i data-lucide="map"></i>Google Map \uc0\u23566 \u33322 \u22238 \u39151 \u24215 </a>\
+            </div>\
+        </div>\
+\
+        <!-- DAY 2: \uc0\u31637 \u38754  \u10132  \u20013 \u23822 \u30010  -->\
+        <div id="day-2-section" class="day-section" style="display:none;">\
+            <div class="weather-banner"><div class="weather-info"><i data-lucide="cloud-sun"></i> <span>\uc0\u31637 \u38754 /\u26757 \u30000  \'b7 22\'b0C ~ 26\'b0C</span></div></div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">09:00 - 12:30</span><span class="type-tag type-spot">\uc0\u21213 \u36939 \u31048 \u39000 </span></div>\
+                <div class="card-title">\uc0\u21213 \u23614 \u23546 \u65288 \u19981 \u20498 \u32705 \u20043 \u37129 \u65289 </div>\
+                <div class="card-desc">\uc0\u28459 \u27493 \u22312 \u32736 \u32160 \u23665 \u26519 \u33287 \u28415 \u23665 \u28415 \u35895 \u30340 \u21487 \u24859 \u36948 \u25705 \u19981 \u20498 \u32705 \u20043 \u20013 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u21213 \u23614 \u23546 \u38480 \u23450 \u12300 \u36948 \u25705 \u19981 \u20498 \u32705 \u31844 \u35433 \u20844 \u20180 \u12301 \u65288 \u24118 \u22238 \u28415 \u28415 \u21213 \u36939 \u38728 \u24863 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Katsuo-ji" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u21213 \u23614 \u23546 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">13:30 - 16:30</span><span class="type-tag type-spot">\uc0\u25991 \u38738 \u32769 \u23429 </span></div>\
+                <div class="card-title">\uc0\u20013 \u23822 \u30010 \u32769 \u23627 \u30010 \u25955 \u31574 </div>\
+                <div class="card-desc">\uc0\u26157 \u21644 \u26178 \u20195 \u32769 \u23429 \u25913 \u24314 \u30340 \u25991 \u38738 \u36984 \u29289 \u24215 \u33287 \u21476 \u33879 \u24215 \u65292 \u36969 \u21512 \u22312 \u36889 \u35041 \u24930 \u19979 \u33139 \u27493 \u21917 \u21654 \u21857 \u12289 \u25361 \u36984 \u29544 \u29305 \u30340 \u25163 \u20316 \u38620 \u36008 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u39184 \u24307 </b>\u65306 Salon de AManTo\u65288 \u30334 \u24180 \u32769 \u23429 \u21654 \u21857 \u24307 \u65292 \u25512 \u34214 \u39321 \u26009 \u21654 \u21737 \u39151 \u65289 </div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u20013 \u23822 \u30010 \u29544 \u31435 \u25163 \u35069 \u38620 \u36008 \u12289 \u24037 \u21280 \u39166 \u21697 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Nakazakicho" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u20013 \u23822 \u30010 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">17:30~</span><span class="type-tag type-food">\uc0\u26202 \u39184 /\u25918 \u39686 </span></div>\
+                <div class="card-title">\uc0\u26757 \u30000 \u33590 \u23627 \u30010  \u25110  \u38442 \u24613 \u30334 \u36008 \u28459 \u27493 </div>\
+                <div class="card-desc">\uc0\u26202 \u39184 \u21487 \u22312 \u26757 \u30000 \u38468 \u36817 \u20139 \u29992 \u65292 \u25110 \u25552 \u26089 \u22238 \u26412 \u30010 \u20241 \u24687 \u12290 </div>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">21:00~</span><span class="type-tag type-hotel">\uc0\u36820 \u22238 \u39151 \u24215 </span></div>\
+                <div class="card-title">\uc0\u32080 \u26463  Day 2 \u10132  \u36820 \u22238 \u26412 \u30010 \u39151 \u24215  \u55357 \u57036 </div>\
+                <div class="card-desc">\uc0\u33258 \u12300 \u26757 \u30000 \u31449  Perk\u12301 \u25645 \u20056 \u24481 \u22530 \u31563 \u32218 \u65288 \u24448 \u22825 \u29579 \u23546 \u26041 \u21521 \u65289 \u20677 \u38656 2\u31449 \u30452 \u36948 \u12300 \u26412 \u30010 \u31449 \u12301 \u65292 \u20805 \u20998 \u28858 \u26126 \u22825 \u30340 \u20140 \u37117 \u34892 \u35036 \u36275 \u39636 \u21147 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Osaka+Tokyu+Excel+Hotel" target="_blank" class="nav-btn"><i data-lucide="map"></i>Google Map \uc0\u23566 \u33322 \u22238 \u39151 \u24215 </a>\
+            </div>\
+        </div>\
+\
+        <!-- DAY 3: \uc0\u20140 \u37117 \u29305 \u36655  \u10132  \u36820 \u22238 \u39151 \u24215  -->\
+        <div id="day-3-section" class="day-section" style="display:none;">\
+            <div class="weather-banner"><div class="weather-info"><i data-lucide="sun"></i> <span>\uc0\u20140 \u37117 \u24066  \'b7 23\'b0C ~ 29\'b0C \u26228 </span></div></div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">09:00 - 10:30</span><span class="type-tag type-spot">\uc0\u21315 \u26412 \u40165 \u23621 </span></div>\
+                <div class="card-title">\uc0\u20239 \u35211 \u31291 \u33655 \u22823 \u31038  \'b7 \u21315 \u26412 \u40165 \u23621 </div>\
+                <div class="card-desc">\uc0\u25552 \u26089 \u25293 \u29031 \u36991 \u38283 \u35264 \u20809 \u23458 \u65292 \u24863 \u21463 \u26417 \u32005 \u40165 \u23621 \u24310 \u32191 \u30340 \u24375 \u28872 \u35222 \u35258 \u33287 \u20809 \u24433 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u30333 \u29392 \u24481 \u23432 \u12289 \u29392 \u29432 \u32362 \u39340 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Fushimi+Inari+Taisha" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u20239 \u35211 \u31291 \u33655 \u22823 \u31038 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">11:00 - 12:00</span><span class="type-tag type-food">\uc0\u32178 \u32654 \u26089 \u21320 \u39184 </span></div>\
+                <div class="card-title">Vermillion Cafe \uc0\u26089 \u21320 \u39184 </div>\
+                <div class="card-desc">\uc0\u32160 \u24847 \u29872 \u32350 \u30340 \u36074 \u24863 \u21654 \u21857 \u24307 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u39184 \u40670 </b>\u65306 \u25307 \u29260 \u33521 \u24335 \u26089 \u21320 \u39184 \u30436 \u12289 \u39321 \u37255 \u25273 \u33590 \u25343 \u37941 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Vermillion+Cafe+Kyoto" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  Vermillion Cafe</a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">12:30 - 16:00</span><span class="type-tag type-spot">\uc0\u21476 \u37117 \u26680 \u24515 </span></div>\
+                <div class="card-title">\uc0\u28165 \u27700 \u23546  \u10132  \u19977 \u24180 \u22338  \u10132  \u20843 \u22338 \u31070 \u31038  \u10132  \u33457 \u35211 \u23567 \u36335 </div>\
+                <div class="card-desc">\uc0\u28459 \u27493 \u32147 \u20856 \u21476 \u34903 \u65292 \u32791 \u26178 \u32004  3-4 \u23567 \u26178 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u29980 \u40670 </b>\u65306 \u31047 \u22290 \u23567 \u26862 \u65288 \u29305 \u28611 \u25273 \u33590 \u33453 \u33778 \u32854 \u20195 \u65292 \u26997 \u33268 \u20140 \u37117 \u32654 \u23416 \u65289 </div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u20140 \u37117 \u21271 \u23665  MALEBRANCHE\u65288 \u33590 \u20043 \u33747 \u25273 \u33590 \u39173 \u20094 \u65289 \u12289 \u26412 \u23478 \u35199 \u23614 \u20843 \u27211 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Kiyomizu-dera" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u28165 \u27700 \u23546 </a>\
+                <a href="https://maps.google.com/?q=Gion+Kimori" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u31047 \u22290 \u23567 \u26862 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">17:00</span><span class="type-tag type-food">\uc0\u38914 \u32026 \u39255 \u23476 </span></div>\
+                <div class="card-title">\uc0\u20140 \u30340 \u29138 \u32905 \u34389  \u24344  \u20843 \u26781 \u21475 \u24215 </div>\
+                <div class="card-desc">\uc0\u20139 \u29992 \u38914 \u32026 \u31350 \u26997 \u40657 \u27611 \u21644 \u29275 \u29138 \u32905 \u12290 \u65288 \u38656 \u20107 \u20808 \u35330 \u20301 \u65281 \u65289 </div>\
+                <a href="https://maps.google.com/?q=Kyo+no+Yakinikudokoro+Hiro+Hachijoguchi" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u29138 \u32905 \u24344  \u20843 \u26781 \u21475 \u24215 </a>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">20:30~</span><span class="type-tag type-hotel">\uc0\u36820 \u22238 \u39151 \u24215 </span></div>\
+                <div class="card-title">\uc0\u20140 \u37117 \u36820 \u22238  \u10132  \u22823 \u38442 \u26412 \u30010 \u39151 \u24215  \u55357 \u57036 </div>\
+                <div class="card-desc">\uc0\u24478 \u20140 \u37117 \u31449 \u25645 \u20056  JR \u29305 \u24613 \u25110 \u26032 \u24555 \u36895 \u22238 \u21040 \u12300 \u22823 \u38442 \u31449 /\u26757 \u30000 \u12301 \u65292 \u36681 \u20056 \u22320 \u37941 \u24481 \u22530 \u31563 \u32218 \u22238 \u12300 \u26412 \u30010 \u31449 \u12301 \u65292 \u20986 \u31449 \u21363 \u22238 \u39151 \u24215 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Osaka+Tokyu+Excel+Hotel" target="_blank" class="nav-btn"><i data-lucide="map"></i>Google Map \uc0\u23566 \u33322 \u22238 \u39151 \u24215 </a>\
+            </div>\
+        </div>\
+\
+        <!-- DAY 4: \uc0\u22856 \u33391 \u20840 \u34892 \u31243  -->\
+        <div id="day-4-section" class="day-section" style="display:none;">\
+            <div class="weather-banner"><div class="weather-info"><i data-lucide="tree-pine"></i> <span>\uc0\u22856 \u33391 \u24066  \'b7 22\'b0C ~ 27\'b0C \u33298 \u36969 </span></div></div>\
+            \
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">08:30 - 09:30</span><span class="type-tag type-trans">\uc0\u21435 \u31243 \u20132 \u36890 </span></div>\
+                <div class="card-title">\uc0\u37202 \u24215  \u10132  \u36817 \u37941 \u22856 \u33391 \u31449  \u55357 \u56963 </div>\
+                <div class="card-desc">\uc0\u22196 \u35641 \u36981 \u24490 \u25163 \u20874 \u36335 \u32218 \u65306 \u24478 \u12300 \u26412 \u30010 \u31449 \u12301 \u25645 \u24481 \u22530 \u31563 \u32218 \u65288 4\u20998 \u37912 \u65289 \u33267 \u12300 \u38627 \u27874 \u31449 \u12301 \u65292 \u27493 \u34892 5\u20998 \u37912 \u33267 \u12300 \u22823 \u38442 \u38627 \u27874 \u31449 \u12301 \u65292 \u36681 \u20056 <b>\u36817 \u37941 \u24555 \u36895 \u24613 \u34892 \u65288 39\u20998 \u37912 \u65289 </b>\u30452 \u36948 \u12300 \u36817 \u37941 \u22856 \u33391 \u31449 \u12301 \u12290 </div>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">09:30 - 10:30</span><span class="type-tag type-spot">\uc0\u26223 \u40670  1</span></div>\
+                <div class="card-title">\uc0\u33288 \u31119 \u23546  \u55356 \u57327 </div>\
+                <div class="card-desc">\uc0\u24478 \u36817 \u37941 \u22856 \u33391 \u31449 <b>\u27493 \u34892  5 \u20998 \u37912 </b>\u21363 \u21487 \u25269 \u36948 \u12290 \u36817 \u36317 \u38626 \u27427 \u36062 \u23439 \u20553 \u30340 \u20116 \u37325 \u22612 \u65292 \u39636 \u26371 \u38748 \u35600 \u30340 \u21476 \u37117 \u20315 \u25945 \u32654 \u23416 \u27511 \u21490 \u24213 \u34314 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Kofuku-ji" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u33288 \u31119 \u23546 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">10:35 - 12:00</span><span class="type-tag type-spot">\uc0\u26223 \u40670  2</span></div>\
+                <div class="card-title">\uc0\u22856 \u33391 \u20844 \u22290  \u55358 \u56716 </div>\
+                <div class="card-desc">\uc0\u24478 \u33288 \u31119 \u23546 <b>\u27493 \u34892  5 \u20998 \u37912 </b>\u25269 \u36948 \u12290 \u22312 \u36889 \u35041 \u21487 \u20197 \u28459 \u27493 \u33609 \u22320 \u65292 \u33287 \u35242 \u20154 \u30340 \u37326 \u29983 \u23567 \u40575 \u20114 \u21205 \u12289 \u39221 \u39135 \u40575 \u20185 \u35997 \u12290 </div>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">12:00 - 13:30</span><span class="type-tag type-food">\uc0\u22312 \u22320 \u21320 \u39184 \u25512 \u34214 </span></div>\
+                <div class="card-title">\uc0\u37340 \u39151 \u21517 \u24215  \u10132  \u40670 \u24515 \u35036 \u32102  \u55356 \u57179 </div>\
+                <div class="card-desc">\uc0\u22312 \u21069 \u24448 \u26481 \u22823 \u23546 \u30340 \u36335 \u19978 \u25110 \u21608 \u37002 \u20139 \u29992 \u22856 \u33391 \u26997 \u20855 \u20195 \u34920 \u24615 \u30340 \u24037 \u34269 \u24863 \u32654 \u39135 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u21320 \u39184 \u25512 \u34214 </b>\u65306 \u24535 \u27941 \u39321 \u37340 \u39151 \u65288 \u20844 \u22290 \u24215 \u65292 \u25512 \u34214 \u19971 \u31278 \u28023 \u39854 \u37340 \u39151 \u65289 \u25110  \u26623 \u33865 \u22781 \u21496  \u32317 \u26412 \u23478 \u24179 \u23447 </div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u25955 \u27493 \u29980 \u40670 </b>\u65306 \u22823 \u20315 \u24067 \u19969 \u65288 \u26481 \u22823 \u23546 \u38272 \u21069 \u26412 \u30010 \u24215 \u65292 \u21475 \u24863 \u32048 \u32251 \u22914 \u32114 \u32104 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Shizuka+Park+Nara" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u24535 \u27941 \u39321 \u37340 \u39151  (\u20844 \u22290 \u24215 )</a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">13:35 - 15:00</span><span class="type-tag type-spot">\uc0\u26223 \u40670  3</span></div>\
+                <div class="card-title">\uc0\u26481 \u22823 \u23546 \u22823 \u20315 \u27583  \u55356 \u57327 </div>\
+                <div class="card-desc">\uc0\u24478 \u22856 \u33391 \u20844 \u22290 <b>\u27493 \u34892  15 \u20998 \u37912 </b>\u25269 \u36948 \u12290 \u19990 \u30028 \u26368 \u22823 \u30340 \u21476 \u32769 \u26408 \u36896 \u24314 \u31689 \u65292 \u23439 \u20553 \u26001 \u39361 \u30340 \u26408 \u36074 \u32080 \u27083 \u33287 \u24040 \u22823 \u38738 \u37509 \u20315 \u20687 \u65292 \u20855 \u20633 \u26997 \u24375 \u30340 \u35222 \u35258 \u38663 \u25788 \u21147 \u33287 \u31354 \u38291 \u24373 \u21147 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Todai-ji" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u26481 \u22823 \u23546 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">15:20 - 16:30</span><span class="type-tag type-spot">\uc0\u26223 \u40670  4</span></div>\
+                <div class="card-title">\uc0\u26149 \u26085 \u22823 \u31038  \u9961 \u65039 </div>\
+                <div class="card-desc">\uc0\u24478 \u26481 \u22823 \u23546 <b>\u27493 \u34892  20 \u20998 \u37912 </b>\u25269 \u36948 \u12290 \u28459 \u27493 \u22312 \u20296 \u28415 \u38738 \u33492 \u12289 \u21476 \u32769 \u30707 \u29128 \u31840 \u26519 \u31435 \u30340 \u21407 \u22987 \u26862 \u26519 \u21443 \u36947 \u65292 \u36896 \u35370 \u32005 \u30333 \u33394 \u35519 \u20132 \u32340 \u30340 \u31070 \u32854 \u31070 \u31038 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20844 \u20180 </b>\u65306 \u26149 \u26085 \u22823 \u31038 \u38480 \u23450 \u12300 \u30333 \u40575 \u65295 \u26408 \u38613 \u40575 \u31844 \u35433 \u20844 \u20180 \u12301 \u65292 \u20570 \u24037 \u31934 \u32251 \u65292 \u24118 \u22238 \u26997 \u20855 \u25910 \u34255 \u20729 \u20540 \u12290 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Kasuga+Taisha" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u26149 \u26085 \u22823 \u31038 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">16:50 - 19:30</span><span class="type-tag type-spot">\uc0\u26223 \u40670  5 + \u26202 \u39184 </span></div>\
+                <div class="card-title">\uc0\u22856 \u33391 \u30010 \u32769 \u34903 \u25955 \u31574  \u65286  \u25991 \u38738 \u26202 \u39184  \u55358 \u56674 </div>\
+                <div class="card-desc">\uc0\u24478 \u26149 \u26085 \u22823 \u31038 <b>\u27493 \u34892  20 \u20998 \u37912 </b>\u25269 \u36948 \u12290 \u28459 \u27493 \u26044 \u27743 \u25142 \u26178 \u26399 \u30340 \u20659 \u32113 \u26684 \u23376 \u23478 \u32769 \u24314 \u31689 \u34903 \u21312 \u65292 \u34255 \u26377 \u35377 \u22810 \u25163 \u20316 \u38620 \u36008 \u24215 \u33287 \u36074 \u24863 \u21654 \u21857 \u24307 \u65292 \u20805 \u28415 \u20778 \u38597 \u24489 \u21476 \u30340 \u24930 \u27493 \u35519 \u27675 \u22285 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u26202 \u39184 /\u21654 \u21857 \u25512 \u34214 </b>\u65306 \u12459 \u12490 \u12459 \u12490  (Kanakana) \'97\'97 \u30001 \u30334 \u24180 \u32769 \u23429 \u25913 \u24314 \u65292 \u20854 \u12300 Kanakana \u38568 \u32227 \u24481 \u33203 \u12301 \u31934 \u32251 \u32654 \u21619 \u65292 \u26159 \u22856 \u33391 \u30010 \u25351 \u27161 \u24615 \u30340 \u25991 \u38738 \u23450 \u39135 .</div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u21507 \u25163 \u20316 </b>\u65306 \u20013 \u35895 \u22530 \u65288 \u29694 \u25623 \u22823 \u33406 \u33609 \u40635 \u31980 \u65292 \u32005 \u35910 \u20839 \u39201 \u26997 \u28858 \u32191 \u23494 \u65292 \u22238 \u36554 \u31449 \u24517 \u32147 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Kanakana+Nara" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u32769 \u23429 \u39184 \u24307  \u12459 \u12490 \u12459 \u12490 </a>\
+                <a href="https://maps.google.com/?q=Nakatando+Nara" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u20013 \u35895 \u22530 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">19:30~</span><span class="type-tag type-trans">\uc0\u22238 \u31243 \u20132 \u36890 </span></div>\
+                <div class="card-title">\uc0\u22238 \u31243 \u65306 \u22856 \u33391 \u30010  \u10132  \u22823 \u38442 \u26412 \u30010 \u39151 \u24215  \u55357 \u57036 </div>\
+                <div class="card-desc">\uc0\u22196 \u35641 \u36981 \u24490 \u25163 \u20874 \u36335 \u32218 \u65306 \u24478 \u22856 \u33391 \u30010 <b>\u27493 \u34892 10\u20998 \u37912 </b>\u33267 \u12300 \u36817 \u37941 \u22856 \u33391 \u31449 \u12301 \u65292 \u25645 \u20056 <b>\u24555 \u36895 \u24613 \u34892 \u65288 39\u20998 \u37912 \u65289 </b>\u33267 \u12300 \u22823 \u38442 \u38627 \u27874 \u31449 \u12301 \u65292 \u27493 \u34892 5\u20998 \u37912 \u33267 \u22320 \u37941 \u38627 \u27874 \u31449 \u65292 \u36681 \u20056 <b>\u24481 \u22530 \u31563 \u32218 \u65288 4\u20998 \u37912 \u65289 </b>\u22238 \u21040 \u12300 \u26412 \u30010 \u31449 \u12301 \u65292 \u27493 \u34892 2\u20998 \u37912 \u36820 \u22238 \u37202 \u24215 \u20241 \u24687 \u12290 </div>\
+                <a href="https://maps.google.com/?q=Osaka+Tokyu+Excel+Hotel" target="_blank" class="nav-btn"><i data-lucide="map"></i>Google Map \uc0\u23566 \u33322 \u22238 \u39151 \u24215 </a>\
+            </div>\
+        </div>\
+\
+        <!-- DAY 5: \uc0\u20303 \u21513  \u10132  \u21271 \u28657 \u27827 \u30036  \u10132  \u27224 \u23376 \u34903  \u10132  \u24515 \u40779 \u27211 \u36947 \u38931 \u22528 \u22812 \u26179  -->\
+        <div id="day-5-section" class="day-section" style="display:none;">\
+            <div class="weather-banner"><div class="weather-info"><i data-lucide="sun"></i> <span>\uc0\u22823 \u38442 \u24066  \'b7 24\'b0C ~ 29\'b0C \u23436 \u32654 \u26228 \u22825 </span></div></div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">09:00 - 11:00</span><span class="type-tag type-spot">\uc0\u26997 \u33268 \u32218 \u26781 </span></div>\
+                <div class="card-title">\uc0\u20303 \u21513 \u22823 \u31038 \u65288 \u21453 \u27211 \u33287 \u21476 \u32769 \u20303 \u21513 \u36896 \u65289 </div>\
+                <div class="card-desc">\uc0\u19968 \u30585 \u32005 \u33394 \u22826 \u40723 \u27211 \u24359 \u32218 \u65292 \u20197 \u21450 \u26085 \u26412 \u26368 \u21476 \u32769 \u12300 \u20303 \u21513 \u36896 \u12301 \u31070 \u31038 \u24314 \u31689 \u65292 \u24863 \u21463 \u32020 \u31929 \u30340 \u26408 \u36074 \u24190 \u20309 \u32218 \u26781 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u20116 \u22823 \u21147 \u30707 \u23432 \u65288 \u23563 \u25214 \u12300 \u20116 \u12289 \u22823 \u12289 \u21147 \u12301 \u19977 \u38982 \u23567 \u30707 \u23376 \u65292 \u25918 \u20837 \u23560 \u23660 \u24481 \u23432 \u34955 \u20013 \u31048 \u39000 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Sumiyoshi+Taisha" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u20303 \u21513 \u22823 \u31038 </a>\
+            </div>\
+            \
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">11:30 - 14:00</span><span class="type-tag type-spot">\uc0\u24489 \u21476 \u32654 \u23416 </span></div>\
+                <div class="card-title">\uc0\u21271 \u28657 \u22823 \u27491 \u28010 \u28459 \u24314 \u31689 \u25955 \u31574  \u65286  \u27827 \u30036 \u21320 \u39184 </div>\
+                <div class="card-desc">\uc0\u27492 \u34389 \u20445 \u30041 \u22823 \u37327 \u22823 \u27491 \u26178 \u20195 \u30340 \u27472 \u24335 \u30938 \u36896 \u24314 \u31689 \u65292 \u20805 \u28415 \u20778 \u38597 \u30340 \u12300 \u35023 \u22823 \u38442 \u12301 \u27675 \u22285 \u65292 \u22352 \u22312 \u27827 \u30036 \u38706 \u21488 \u20301 \u26997 \u24230 \u25918 \u39686 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u39184 \u24307 </b>\u65306 MOTO COFFEE\u65288 \u27827 \u30036 \u26368 \u32005 \u38706 \u21488 \u24231 \u20301 \u65292 \u25163 \u27798 \u21654 \u21857 \u33287 \u30917 \u34507 \u31957 \u26997 \u20339 \u65289 </div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u20116 \u24863 \u21271 \u28657 \u26412 \u39208 \u65288 GOKAN\u65292 \u20301 \u26044 \u27511 \u21490 \u24314 \u31689 \u20839 \u65292 \u40657 \u35910 \u29802 \u24503 \u34030 \u12300 \u12360 \u12360 \u12418 \u12435 \u12301 \u26159 \u27583 \u22530 \u32026 \u20276 \u25163 \u31150 \u65289 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=MOTO+COFFEE+Kitahama" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  MOTO COFFEE</a>\
+                <a href="https://maps.google.com/?q=GOKAN+Kitahama" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u20116 \u24863  \u21271 \u28657 \u26412 \u39208 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">14:30 - 18:30</span><span class="type-tag type-spot">\uc0\u38728 \u24863 \u28120 \u36008 </span></div>\
+                <div class="card-title">\uc0\u27224 \u23376 \u34903  (Orange Street) \u36074 \u24863 \u36984 \u21697 \u28459 \u36938 </div>\
+                <div class="card-desc">\uc0\u19979 \u21320 \u20840 \u24515 \u25237 \u20837 \u22528 \u27743 \u12289 \u27224 \u23376 \u34903 \u12290 \u36889 \u35041 \u32858 \u38598 \u22823 \u37327 \u29544 \u31435 \u24288 \u29260 \u39321 \u27675 \u12289 \u26997 \u31777 \u32654 \u23416 \u26381 \u39166 \u33287 \u23567 \u30526 \u23478 \u39166 \u36984 \u21697 \u24215 \u65292 \u26159 \u27762 \u21462 \u21697 \u29260 \u38515 \u21015 \u38728 \u24863 \u30340 \u32085 \u20339 \u33310 \u21488 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u19979 \u21320 \u33590 </b>\u65306 BIOTOP CORNER STAND\u65288 \u38914 \u27155 \u28331 \u23460 \u32160 \u24847 \u21654 \u21857 \u24307 \u65289 </div>\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u24517 \u36023 \u20276 \u25163 \u31150 </b>\u65306 \u22823 \u38442 \u38480 \u23450 \u29544 \u31435 \u24288 \u29260 \u32218 \u39321 \u12289 \u39640 \u36074 \u24863 \u35373 \u35336 \u24107 \u24070 \u24067 \u21253 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Orange+Street+Osaka" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u27224 \u23376 \u34903 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">18:30 - 21:30</span><span class="type-tag type-food">\uc0\u22812 \u38291 \u38675 \u34425 </span></div>\
+                <div class="card-title">\uc0\u24515 \u40779 \u27211  \u10132  \u36947 \u38931 \u22528 \u38675 \u34425 \u22812 \u25955 \u27493  \u55357 \u57037 \u65039 </div>\
+                <div class="card-desc">\uc0\u24478 \u27224 \u23376 \u34903 \u27493 \u34892 \u21363 \u21487 \u36629 \u39686 \u27243 \u36328 \u33267 \u24515 \u40779 \u27211 \u33287 \u36947 \u38931 \u22528 \u12290 \u19968 \u30585 \u32147 \u20856 \u30340 \u22266 \u21147 \u26524 \u36305 \u36305 \u20154 \u24040 \u22411 \u38675 \u34425 \u29128 \u29260 \u65292 \u20139 \u21463 \u21927 \u22210 \u29105 \u39719 \u30340 \u22823 \u38442 \u22812 \u29983 \u27963 \u65292 \u20063 \u26159 \u36914 \u34892 \u26368 \u24460 \u34277 \u22941 \u22823 \u25505 \u36092 \u33287 \u28145 \u22812 \u23567 \u21507 \u30340 \u23436 \u32654 \u26178 \u27231 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-eat"><b>\uc0\u25512 \u34214 \u32654 \u39135 </b>\u65306 \u21315 \u25151 \u22823 \u38442 \u29138 \u12289 \u20018 \u28856 \u36948 \u25705 \u65292 \u25110 \u20358 \u19968 \u30436 \u29105 \u39472 \u39472 \u30340 \u31456 \u39770 \u29138 \u30070 \u23477 \u22812 </div>\
+                </div>\
+                <a href="https://maps.google.com/?q=Dotonbori" target="_blank" class="nav-btn"><i data-lucide="map"></i>\uc0\u23566 \u33322 \u33267  \u36947 \u38931 \u22528 \u36305 \u36305 \u20154 </a>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">21:30~</span><span class="type-tag type-hotel">\uc0\u36820 \u22238 \u39151 \u24215 </span></div>\
+                <div class="card-title">\uc0\u32080 \u26463  Day 5 \u10132  \u36820 \u22238 \u26412 \u30010 \u39151 \u24215  \u55357 \u57036 </div>\
+                <div class="card-desc">\uc0\u24478 \u36947 \u38931 \u22528 \u27493 \u34892 \u33267 \u22320 \u37941 \u12300 \u24515 \u40779 \u27211 \u31449 \u12301 \u65292 \u25645 \u20056 \u24481 \u22530 \u31563 \u32218 \u65288 \u24448 \u26032 \u22823 \u38442 /\u21315 \u37324 \u20013 \u22830 \u26041 \u21521 \u65289 \u20677 \u38656  1 \u31449 \u65288 \u32004  2 \u20998 \u37912 \u65289 \u30452 \u36948 \u12300 \u26412 \u30010 \u31449 \u12301 \u65292 \u20986 \u31449 \u30452 \u32080 \u39151 \u24215 \u65292 \u20809 \u36895 \u22238 \u25151 \u20241 \u24687 \u12289 \u25972 \u29702 \u34892 \u26446 \u65281 </div>\
+                <a href="https://maps.google.com/?q=Osaka+Tokyu+Excel+Hotel" target="_blank" class="nav-btn"><i data-lucide="map"></i>Google Map \uc0\u23566 \u33322 \u22238 \u39151 \u24215 </a>\
+            </div>\
+        </div>\
+\
+        <!-- DAY 6 -->\
+        <div id="day-6-section" class="day-section" style="display:none;">\
+            <div class="weather-banner"><div class="weather-info"><i data-lucide="cloud-sun"></i> <span>\uc0\u38364 \u35199 \u27231 \u22580 </span></div></div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">08:30 - 10:30</span><span class="type-tag type-trans">\uc0\u36820 \u31243 \u25505 \u36092 </span></div>\
+                <div class="card-title">\uc0\u36864 \u25151  \u65286  \u38364 \u35199 \u27231 \u22580 \u26368 \u24460 \u34909 \u21050 </div>\
+                <div class="card-desc">\uc0\u39151 \u24215 \u36864 \u25151 \u24460 \u25645 \u21335 \u28023 \u38651 \u37941 \u21069 \u24448 \u38364 \u35199 \u27231 \u22580 \u12290 </div>\
+                <div class="badge-group">\
+                    <div class="info-badge badge-must-buy"><b>\uc0\u27231 \u22580 \u20813 \u31237 \u24215 \u24517 \u36023 </b>\u65306 Royce \u29983 \u24039 \u20811 \u21147 \u12289 \u26481 \u20140 \u39321 \u34121 \u12289 \u30333 \u33394 \u25088 \u20154 </div>\
+                </div>\
+            </div>\
+            <div class="card">\
+                <div class="card-header"><span class="time-badge">11:45 - 14:00</span><span class="type-tag type-trans">\uc0\u33322 \u31354 </span></div>\
+                <div class="card-title">\uc0\u36820 \u33322 \u39640 \u38596  \u9992 \u65039  \u21488 \u28771 \u34382 \u33322  IT285</div>\
+                <div class="card-desc">11:45 \uc0\u33258 \u38364 \u35199 \u27231 \u22580 \u36215 \u39131 \u65292 \u38928 \u35336  14:00 \u38918 \u21033 \u38477 \u33853 \u39640 \u38596 \u23567 \u28207 \u27231 \u22580 \u12290 </div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u38913 \u38754  2: \u38568 \u36523 \u35352 \u24115 \u26412  -->\
+    <div id="page-ledger" class="page-content">\
+        <div class="section-title"><i data-lucide="wallet"></i>\uc0\u20114 \u21205 \u24335 \u38568 \u36523 \u24115 \u26412  (\u38626 \u32218 \u20786 \u23384 )</div>\
+        <div class="ledger-box">\
+            <div class="ledger-summary">\
+                <div><div style="font-size:11px; color:var(--text-sub);">\uc0\u20170 \u26085 \u26085 \u22291 \u33457 \u36027 </div><div class="summary-val orange" id="total-jpy">\'a5 0</div></div>\
+                <div><div style="font-size:11px; color:var(--text-sub);">\uc0\u27231 \u37202 \u21488 \u24163 \u22266 \u23450 \u25903 \u20986 </div><div class="summary-val">NT$ 30,500</div></div>\
+            </div>\
+            <div class="ledger-form">\
+                <div class="input-row">\
+                    <input type="text" id="exp-name" class="ledger-input" placeholder="\uc0\u38917 \u30446 \u65306 \u22914  \u25273 \u33590 \u32854 \u20195 ">\
+                    <select id="exp-currency" class="ledger-select"><option value="JPY">\uc0\u26085 \u22291 (\'a5)</option><option value="TWD">\u21488 \u24163 (NT$)</option></select>\
+                </div>\
+                <div class="input-row">\
+                    <input type="number" id="exp-amount" class="ledger-input" placeholder="\uc0\u37329 \u38989 ">\
+                    <button class="add-expense-btn" onclick="addExpense()"><i data-lucide="plus"></i>\uc0\u26032 \u22686 </button>\
+                </div>\
+            </div>\
+            <div style="font-size:12px; font-weight:700; margin-bottom:8px;">\uc0\u28040 \u36027 \u26126 \u32048 </div>\
+            <div class="expense-list" id="expense-list-container"></div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u38913 \u38754  3: \u26680 \u24515 \u36039 \u35338  -->\
+    <div id="page-info" class="page-content">\
+        <div class="section-title"><i data-lucide="plane"></i>\uc0\u33322 \u29677 \u33287 \u20303 \u23487 \u26680 \u24515 \u36039 \u35338 </div>\
+        <div class="card">\
+            <div class="info-grid"><span class="info-grid-label">\uc0\u21435 \u31243  IT284</span><span>6/5 06:30 \u39640 \u38596  \u8594  10:25 \u22823 \u38442 </span></div>\
+            <div class="info-grid"><span class="info-grid-label">\uc0\u22238 \u31243  IT285</span><span>6/10 11:45 \u22823 \u38442  \u8594  14:00 \u39640 \u38596 </span></div>\
+        </div>\
+        <div class="card">\
+            <div class="info-grid"><span class="info-grid-label">\uc0\u20303 \u23487 \u39151 \u24215 </span><span>\u22823 \u38442 \u26481 \u24613 \u21331 \u36234 \u39151 \u24215 </span></div>\
+            <div class="info-grid"><span class="info-grid-label">\uc0\u22320 \u22336 </span><span>\u22823 \u38442 \u24066 \u20013 \u22830 \u21312 \u20037 \u22826 \u37070 \u30010 4-1-15 (\u26412 \u30010 \u31449 \u30452 \u32080 )</span></div>\
+            <div class="info-grid"><span class="info-grid-label">\uc0\u35330 \u25151 \u20195 \u34399 </span><span>EXCEL-20260605</span></div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u24213 \u37096 \u23566 \u33322 \u27396  -->\
+    <nav class="bottom-nav">\
+        <button id="nav-itin" class="nav-item active" onclick="switchPage('itinerary')"><i data-lucide="calendar"></i><span>\uc0\u27599 \u26085 \u34892 \u31243 </span></button>\
+        <button id="nav-ledger" class="nav-item" onclick="switchPage('ledger')"><i data-lucide="dollar-sign"></i><span>\uc0\u38568 \u36523 \u35352 \u24115 </span></button>\
+        <button id="nav-info" class="nav-item" onclick="switchPage('info')"><i data-lucide="package"></i><span>\uc0\u26680 \u24515 \u36039 \u35338 </span></button>\
+    </nav>\
+</div>\
+\
+<script>\
+    lucide.createIcons();\
+\
+    function switchPage(pageId) \{\
+        document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));\
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));\
+        \
+        if(pageId === 'itinerary') \{\
+            document.getElementById('page-itinerary').classList.add('active');\
+            document.getElementById('nav-itin').classList.add('active');\
+        \} else if (pageId === 'ledger') \{\
+            document.getElementById('page-ledger').classList.add('active');\
+            document.getElementById('nav-ledger').classList.add('active');\
+            renderExpenses();\
+        \} else \{\
+            document.getElementById('page-info').classList.add('active');\
+            document.getElementById('nav-info').classList.add('active');\
+        \}\
+    \}\
+\
+    function switchDay(dayNumber, event) \{\
+        document.querySelectorAll('.date-tab-btn').forEach(btn => btn.classList.remove('active'));\
+        event.target.classList.add('active');\
+        document.querySelectorAll('.day-section').forEach(sec => sec.style.display = 'none');\
+        if(document.getElementById(`day-$\{dayNumber\}-section`)) \{\
+            document.getElementById(`day-$\{dayNumber\}-section`).style.display = 'block';\
+        \}\
+    \}\
+\
+    let expenses = JSON.parse(localStorage.getItem('osaka_expenses_2026')) || [];\
+\
+    function addExpense() \{\
+        const nameInput = document.getElementById('exp-name');\
+        const amountInput = document.getElementById('exp-amount');\
+        const currencySelect = document.getElementById('exp-currency');\
+        \
+        if (!nameInput.value || !amountInput.value) return;\
+        \
+        expenses.unshift(\{\
+            id: Date.now(),\
+            name: nameInput.value,\
+            amount: parseFloat(amountInput.value),\
+            currency: currencySelect.value\
+        \});\
+        \
+        localStorage.setItem('osaka_expenses_2026', JSON.stringify(expenses));\
+        nameInput.value = ''; \
+        amountInput.value = '';\
+        renderExpenses();\
+    \}\
+\
+    function deleteExpense(id) \{\
+        expenses = expenses.filter(item => item.id !== id);\
+        localStorage.setItem('osaka_expenses_2026', JSON.stringify(expenses));\
+        renderExpenses();\
+    \}\
+\
+    function renderExpenses() \{\
+        const container = document.getElementById('expense-list-container');\
+        const totalJpyEl = document.getElementById('total-jpy');\
+        container.innerHTML = ''; \
+        let totalJpy = 0;\
+        \
+        expenses.forEach(item => \{\
+            const itemEl = document.createElement('div');\
+            itemEl.className = 'expense-item';\
+            const sign = item.currency === 'JPY' ? '\'a5' : 'NT$';\
+            itemEl.innerHTML = `\
+                <span>$\{item.name\}</span>\
+                <div>\
+                    <span style="font-weight:500; margin-right:8px;">$\{sign\} $\{item.amount.toLocaleString()\}</span>\
+                    <button class="del-btn" onclick="deleteExpense($\{item.id\})">\uc0\u10005 </button>\
+                </div>\
+            `;\
+            container.appendChild(itemEl);\
+            if(item.currency === 'JPY') totalJpy += item.amount;\
+        \});\
+        totalJpyEl.innerText = `\'a5 $\{totalJpy.toLocaleString()\}`;\
+    \}\
+</script>\
+</body>\
+</html>}
